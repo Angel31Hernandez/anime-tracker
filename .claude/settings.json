@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install)",
+      "PowerShell(npm approve-scripts --allow-scripts-pending)",
+      "PowerShell(npm run dev 2>&1)",
+      "PowerShell(npm approve-scripts esbuild)",
+      "PowerShell(npx tsc -b --noEmit 2>&1)",
+      "PowerShell(Get-ChildItem -Path src -Recurse -File | ForEach-Object { $_.FullName.Replace\\(\"$\\(\\(Get-Location\\).Path\\)\\\\\", \"\"\\) })",
+      "Skill(run)",
+      "Skill(run:*)",
+      "PowerShell(Get-Process -Name \"node\" -ErrorAction SilentlyContinue)",
+      "PowerShell(try { \\(Invoke-WebRequest -Uri \"http://localhost:5173\" -UseBasicParsing -TimeoutSec 3\\).StatusCode } catch { $_.Exception.Message })",
+      "PowerShell($now = [DateTimeOffset]::Now; $startOfDay = [DateTimeOffset]::new\\($now.Date, $now.Offset\\); $endOfDay = $startOfDay.AddDays\\(1\\); $from = [int]$startOfDay.ToUnixTimeSeconds\\(\\); $to = [int]$endOfDay.ToUnixTimeSeconds\\(\\); Write-Output \"from=$from to=$to\"; $body = @{ query = 'query Schedule\\($page: Int, $perPage: Int, $airingAtGreater: Int, $airingAtLesser: Int\\) { Page\\(page: $page, perPage: $perPage\\) { pageInfo { hasNextPage currentPage } airingSchedules\\(airingAt_greater: $airingAtGreater, airingAt_lesser: $airingAtLesser, sort: TIME\\) { id airingAt episode media { id title { romaji } } } } }'; variables = @{ page = 1; perPage = 5; airingAtGreater = $from; airingAtLesser = $to } } | ConvertTo-Json -Depth 5; $resp = Invoke-RestMethod -Uri \"https://graphql.anilist.co\" -Method POST -ContentType \"application/json\" -Body $body; $resp | ConvertTo-Json -Depth 10)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:5173\" -UseBasicParsing -TimeoutSec 5; $r.StatusCode } catch { \"Server not responding: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(Remove-Item \"c:\\\\Users\\\\seiya\\\\OneDrive\\\\Escritorio\\\\anime-tracker\\\\src\\\\hooks\\\\useLocalTime.ts\" -Confirm:$false)",
+      "PowerShell(npm run build 2>&1)",
+      "PowerShell(git init)",
+      "PowerShell($gitPaths = @\\(\"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\", \"C:\\\\Program Files \\(x86\\)\\\\Git\\\\cmd\\\\git.exe\", \"$env:LOCALAPPDATA\\\\Programs\\\\Git\\\\cmd\\\\git.exe\"\\); foreach \\($p in $gitPaths\\) { if \\(Test-Path $p\\) { Write-Output \"Found: $p\"; break } }; if \\(-not \\(Get-Command git -ErrorAction SilentlyContinue\\)\\) { Write-Output \"git not in PATH\" })",
+      "PowerShell(Get-ChildItem \"C:\\\\Program Files\\\\Git\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem \"C:\\\\Program Files \\(x86\\)\\\\Git\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem \"$env:LOCALAPPDATA\\\\Programs\\\\Git\" -ErrorAction SilentlyContinue | Select-Object Name)"
+    ]
+  }
+}
